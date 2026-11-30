@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Boy Jesus — Little Lamb Meeting 5</title>
+<style>
+/* ============================ BASE ============================ */
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+body {
+  font-family:"Comic Sans MS","Chalkboard SE",system-ui,sans-serif;
+  background:linear-gradient(180deg,#cfe8f7 0%,#f6ead2 48%,#ecdcbc 100%);
+  color:#2d3142; min-height:100vh; overflow-x:hidden;
+}
+/* ============================ TOPBAR ============================ */
+#topbar {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 18px; background:rgba(255,255,255,.75); backdrop-filter:blur(6px);
+  border-bottom:3px solid #d9a066; position:sticky; top:0; z-index:50;
+}
+#topbar .brand { font-weight:800; color:#7c4a1e; font-size:1.05rem; }
+#topbar .tools { display:flex; gap:8px; }
+.tbtn {
+  background:#fff; border:2px solid #7c4a1e; color:#7c4a1e; font-family:inherit;
+  font-weight:800; font-size:.9rem; padding:7px 14px; border-radius:999px; cursor:pointer;
+}
+.tbtn:hover { background:#7c4a1e; color:#fff; }
+/* ============================ PAGES ============================ */
+.page { display:none; max-width:1140px; margin:0 auto; padding:22px 18px 110px; }
+.page.active { display:block; animation:fade .35s ease; }
+@keyframes fade { from { opacity:0; transform:translateY(12px);} to { opacity:1; transform:none; } }
+.page h1 { font-size:2.1rem; color:#7c4a1e; text-align:center; margin-bottom:6px; }
+.page .sub { text-align:center; color:#4b5563; font-size:1.05rem; margin-bottom:18px; }
+.teach {
+  max-width:820px; margin:0 auto 18px; background:rgba(255,255,255,.72); border:2px dashed #c8a27a;
+  border-radius:14px; padding:9px 16px; font-size:.92rem; color:#475569; text-align:center;
+}
+.teach b { color:#4d7c0f; }
+.center { text-align:center; }
+h2.mini { text-align:center; color:#b45309; font-size:1.4rem; margin:22px 0 4px; }
+/* ============================ BUTTONS ============================ */
+.big {
+  display:inline-block; background:linear-gradient(135deg,#84cc16,#4d7c0f); color:#fff;
+  border:none; font-family:inherit; font-weight:800; font-size:1.3rem;
+  padding:16px 38px; border-radius:999px; cursor:pointer; box-shadow:0 6px 0 #3f6212; margin:4px;
+}
+.big:active { transform:translateY(4px); box-shadow:0 2px 0 #3f6212; }
+.big.blue { background:linear-gradient(135deg,#7dd3fc,#0284c7); box-shadow:0 6px 0 #075985; }
+.big.wood { background:linear-gradient(135deg,#d9a066,#8b5a2b); box-shadow:0 6px 0 #6b4220; }
+.big.gold { background:linear-gradient(135deg,#fcd34d,#d97706); box-shadow:0 6px 0 #b45309; }
+.big:disabled { opacity:.4; cursor:not-allowed; }
+/* ============================ WELCOME ============================ */
+.hero { text-align:center; padding:10px 0 0; }
+.hero .lamb { font-size:7rem; line-height:1; animation:bob 2.4s ease-in-out infinite; }
+@keyframes bob { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-14px) rotate(2deg);} }
+.hero .kicker { letter-spacing:4px; font-weight:800; color:#b45309; font-size:.95rem; }
+.hero h2 { font-size:3rem; color:#7c4a1e; margin:4px 0 8px; }
+.hero .meta { color:#4b5563; font-size:1.05rem; margin-bottom:18px; }
+.starbar {
+  background:#fffbeb; border:3px dashed #f59e0b; border-radius:20px;
+  padding:14px 26px; max-width:720px; margin:0 auto 22px; font-size:1.2rem; color:#92400e; font-weight:700;
+}
+.howto {
+  max-width:780px; margin:26px auto 0; background:rgba(255,255,255,.8);
+  border:2px solid #e7d2b4; border-radius:16px; padding:16px 22px; text-align:left; font-size:.95rem; color:#334155;
+}
+.howto b { color:#7c4a1e; }
+.howto li { margin:5px 0 5px 18px; }
+.namebox { margin:16px auto 0; font-size:1rem; color:#334155; }
+.namebox input {
+  font-family:inherit; font-size:1.1rem; padding:8px 14px; border-radius:999px;
+  border:3px solid #d9a066; width:220px; text-align:center; margin-left:6px;
+}
+/* ============================ THUMBS QUIZ ============================ */
+.quizbox {
+  background:#fff; border:6px solid #d9a066; border-radius:28px; padding:36px 26px;
+  text-align:center; max-width:780px; margin:0 auto 20px; min-height:240px;
+  display:flex; flex-direction:column; justify-content:center; gap:14px;
+}
+.quizbox .emoji { font-size:4rem; }
+.quizbox .q { font-size:2rem; font-weight:800; color:#7c4a1e; line-height:1.3; }
+.fb { font-size:1.4rem; font-weight:800; min-height:1.6em; text-align:center; }
+.fb.good { color:#4d7c0f; }
+.fb.bad { color:#dc2626; }
+.thumbrow { display:flex; gap:20px; justify-content:center; }
+.thumb {
+  font-family:inherit; font-size:3rem; padding:14px 42px; border-radius:24px;
+  border:5px solid #cbd5e1; background:#fff; cursor:pointer; transition:transform .12s;
+}
+.thumb:hover { transform:scale(1.08); }
+.thumb.yes:hover { border-color:#84cc16; }
+.thumb.no:hover  { border-color:#f87171; }
+.score { text-align:center; font-size:1.2rem; font-weight:800; color:#4d7c0f; margin-bottom:12px; }
+@keyframes shake { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-10px);} 60%{transform:translateX(10px);} }
+@keyframes pop { 0%{transform:scale(.6);} 70%{transform:scale(1.15);} 100%{transform:scale(1);} }
+/* ============================ STORY ============================ */
+.storybox {
+  background:#fff; border:6px solid #fcd34d; border-radius:28px; padding:30px 28px;
+  text-align:center; max-width:860px; margin:0 auto 18px; min-height:330px;
+  display:flex; flex-direction:column; justify-content:center; gap:16px;
+}
+.storybox .e { font-size:5.5rem; line-height:1.1; }
+.storybox .t { font-size:1.9rem; font-weight:800; color:#5b3716; line-height:1.35; }
+.storybox .ref { font-size:.95rem; color:#64748b; font-weight:700; }
+.storybox .cue { font-size:1.05rem; color:#7c3aed; font-weight:800; }
+.dots { display:flex; gap:8px; justify-content:center; margin-bottom:14px; }
+.dot { width:14px; height:14px; border-radius:50%; background:#cbd5e1; }
+.dot.on { background:#d97706; }
+/* ============================ CHOICE GAMES (tools, then & now, dress-up) ============================ */
+.jobbox { text-align:center; background:#fff; border:6px solid #fcd34d; border-radius:28px; max-width:640px; margin:0 auto 16px; padding:20px; }
+.jobbox .e { font-size:5rem; line-height:1.1; }
+.jobbox .t { font-size:1.7rem; font-weight:800; color:#5b3716; }
+.choices { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+.choice {
+  font-family:inherit; background:#fff; border:6px solid #cbd5e1; border-radius:26px; width:220px; padding:16px 10px;
+  cursor:pointer; text-align:center; transition:transform .12s;
+}
+.choice:hover { transform:scale(1.05); }
+.choice .e { font-size:4.6rem; line-height:1.15; min-height:5.3rem; display:flex; align-items:center; justify-content:center; }
+.choice .t { font-size:1.3rem; font-weight:800; color:#334155; }
+.choice.bad { animation:shake .4s; border-color:#ef4444; background:#fef2f2; }
+.choice.right { border-color:#84cc16; background:#f7fee7; }
+.choice.wide { width:280px; }
+/* drawn icons (no emoji exists for these) */
+.sandp { display:inline-block; width:74px; height:56px; border-radius:6px; background:
+  radial-gradient(#7c5a32 1.2px, transparent 1.6px) 0 0/7px 7px, radial-gradient(#a37a45 1px, transparent 1.4px) 3px 3px/7px 7px, #d6b27a;
+  border:3px solid #8b5a2b; transform:rotate(-8deg); }
+.micro { display:inline-block; width:86px; height:56px; border-radius:8px; background:#e5e7eb; border:4px solid #64748b; position:relative; }
+.micro::before { content:''; position:absolute; left:6px; top:6px; width:50px; height:36px; border-radius:4px; background:#1e293b; }
+.micro::after { content:''; position:absolute; right:7px; top:9px; width:12px; height:12px; border-radius:50%; background:#94a3b8; box-shadow:0 18px 0 #94a3b8; }
+/* ============================ SEQUENCE ============================ */
+.seqrow { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:16px; }
+.seqcard {
+  background:#fff; border:5px solid #cbd5e1; border-radius:20px; width:170px; padding:16px 10px;
+  text-align:center; cursor:pointer; transition:transform .15s, border-color .2s, background .2s; position:relative;
+}
+.seqcard:hover { transform:translateY(-6px); }
+.seqcard .e { font-size:3.4rem; min-height:4rem; display:flex; align-items:center; justify-content:center; }
+.seqcard .t { font-weight:800; font-size:1.1rem; color:#334155; margin-top:4px; }
+.seqcard.done { border-color:#84cc16; background:#f7fee7; }
+.seqcard.bad { animation:shake .4s; border-color:#ef4444; background:#fef2f2; }
+.seqcard .ord {
+  position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+  width:34px; height:34px; border-radius:50%; background:#4d7c0f; color:#fff;
+  font-weight:800; font-size:1.1rem; display:none; align-items:center; justify-content:center;
+}
+.seqcard.done .ord { display:flex; }
+.chant { text-align:center; font-size:1.4rem; font-weight:800; color:#4d7c0f; min-height:1.5em; margin-bottom:10px; }
+/* ============================ HAMMER ============================ */
+.board {
+  max-width:760px; margin:0 auto 12px; height:190px; border-radius:18px; position:relative;
+  background:repeating-linear-gradient(90deg,#c98d52 0 120px,#b97c44 120px 124px), #c98d52;
+  border:6px solid #8b5a2b; box-shadow:inset 0 -14px 0 rgba(0,0,0,.12);
+  display:flex; justify-content:space-around; align-items:flex-end; padding:0 30px 40px;
+}
+.nail { width:70px; height:150px; position:relative; cursor:pointer; display:flex; justify-content:center; align-items:flex-end; }
+.nail .shaft { width:12px; background:linear-gradient(90deg,#94a3b8,#e2e8f0,#94a3b8); border-radius:0 0 4px 4px; transition:height .15s; position:relative; }
+.nail .head { position:absolute; top:-10px; left:50%; transform:translateX(-50%); width:40px; height:12px; border-radius:4px; background:linear-gradient(#e2e8f0,#64748b); }
+.nail.hit { animation:shake .2s; }
+.nail.down .head { background:linear-gradient(#fde68a,#d97706); }
+/* ============================ CRAFT DESIGNS ============================ */
+.designs { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:900px; margin:0 auto 16px; }
+.design {
+  background:#fff; border:5px solid #e7d2b4; border-radius:22px; padding:16px 10px; text-align:center; cursor:pointer;
+  transition:transform .15s;
+}
+.design:hover { transform:translateY(-5px); }
+.design .e { font-size:3.8rem; }
+.design .t { font-size:1.2rem; font-weight:800; color:#7c4a1e; }
+.design.on { border-color:#84cc16; background:#f7fee7; }
+.picked { text-align:center; font-size:1.5rem; font-weight:800; color:#4d7c0f; min-height:1.5em; margin-bottom:10px; }
+/* ============================ STEPS (shared) ============================ */
+.csteps { max-width:840px; margin:0 auto; }
+.cstep {
+  background:#fff; border:4px solid #e7c9a2; border-radius:22px; padding:14px 22px;
+  display:flex; align-items:center; gap:18px; margin-bottom:10px; opacity:.5;
+  transition:opacity .3s, transform .2s; cursor:pointer;
+}
+.cstep.on { opacity:1; transform:scale(1.02); border-color:#8b5a2b; background:#fdf6ec; }
+.cstep .n {
+  min-width:48px; height:48px; border-radius:50%; background:#8b5a2b; color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:800;
+}
+.cstep .b { font-size:1.18rem; }
+.cstep .e { font-size:2.2rem; }
+/* ============================ NOSE AND EAR ============================ */
+.callbox {
+  background:#fff; border:6px solid #7dd3fc; border-radius:28px; padding:30px 24px;
+  text-align:center; max-width:760px; margin:0 auto 14px; min-height:280px;
+  display:flex; flex-direction:column; justify-content:center; gap:10px;
+}
+.callbox .e { font-size:6rem; line-height:1.1; }
+.callbox .cmd { font-size:2.2rem; font-weight:800; color:#075985; }
+.callbox .hint { font-size:1.1rem; font-weight:800; color:#b45309; }
+.giggles { text-align:center; font-size:1.4rem; font-weight:800; color:#be185d; margin:6px 0 4px; }
+/* ============================ DRESS-UP ============================ */
+.dresswrap { display:grid; grid-template-columns:1fr 1.25fr; gap:22px; max-width:1000px; margin:0 auto; align-items:start; }
+.kidstage {
+  background:linear-gradient(180deg,#bae6fd 0%,#e0f2fe 55%,#e9d5a5 56%,#d9bf86 100%);
+  border:5px solid #d9a066; border-radius:26px; padding:10px; text-align:center;
+}
+.kidstage svg { width:100%; max-width:300px; height:auto; }
+.kidstage .layer { opacity:0; transition:opacity .5s; }
+.kidstage .layer.on { opacity:1; }
+.dpanel { background:#fff; border:5px solid #c8a27a; border-radius:24px; padding:20px; text-align:center; }
+.dpanel .q { font-size:1.6rem; font-weight:800; color:#7c4a1e; margin-bottom:14px; min-height:2.2em; }
+/* ============================ BREAD ============================ */
+.dough-wrap { text-align:center; margin:6px 0 10px; }
+.dough {
+  display:inline-block; width:180px; height:130px; border-radius:50% 50% 46% 46%;
+  background:radial-gradient(circle at 35% 30%,#fff7e6,#f3d9a7 60%,#e2b874); border:4px solid #c9974f;
+  position:relative; box-shadow:0 8px 0 rgba(0,0,0,.08);
+}
+.dough.knead { animation:squish .5s ease-in-out infinite; }
+@keyframes squish { 0%,100%{transform:scale(1,1);} 50%{transform:scale(1.18,.78);} }
+.dough .coat { position:absolute; inset:0; display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:2px; font-size:1.05rem; overflow:hidden; border-radius:inherit; }
+.timer { font-size:2.4rem; font-weight:800; color:#b45309; min-height:1.3em; }
+.coats { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
+.coatbtn { font-family:inherit; font-size:1.2rem; font-weight:800; padding:10px 18px; border-radius:18px; border:4px solid #e7d2b4; background:#fff; cursor:pointer; }
+.coatbtn.on { border-color:#84cc16; background:#f7fee7; }
+/* ============================ SONG / QUESTIONS ============================ */
+.lyrics { max-width:760px; margin:0 auto; }
+.lyr {
+  background:#fff; border:4px solid #fcd34d; border-radius:18px; padding:12px 22px;
+  margin-bottom:9px; cursor:pointer; display:flex; align-items:center; gap:18px;
+  transition:transform .15s, background .2s;
+}
+.lyr:hover { transform:translateX(8px); }
+.lyr.on { background:#fffbeb; border-color:#d97706; }
+.lyr .w { font-size:1.45rem; font-weight:800; color:#92400e; flex:1; }
+.lyr .act2 { font-size:.95rem; color:#475569; text-align:right; }
+.qs { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; max-width:980px; margin:0 auto 22px; }
+.qcard { background:#fff; border:5px solid #d9a066; border-radius:22px; padding:16px; text-align:center; cursor:pointer; }
+.qcard .q { font-size:1.25rem; font-weight:800; color:#7c4a1e; }
+.qcard .a { font-size:1.15rem; font-weight:800; color:#cbd5e1; margin-top:10px; }
+.qcard.on { border-color:#84cc16; background:#f7fee7; }
+.qcard.on .a { color:#4d7c0f; }
+.finish { text-align:center; padding:22px 0; }
+.finish .big-emo { font-size:6rem; animation:bob 2s ease-in-out infinite; }
+/* ============================ NAV ============================ */
+#nav {
+  position:fixed; bottom:0; left:0; right:0; display:flex; gap:12px; justify-content:center;
+  padding:14px; background:rgba(255,255,255,.9); backdrop-filter:blur(6px); border-top:3px solid #d9a066; z-index:50;
+}
+.nbtn { font-family:inherit; font-weight:800; font-size:1.05rem; padding:12px 30px; border-radius:999px; border:none; cursor:pointer; }
+.nbtn.back { background:#e5e7eb; color:#374151; }
+.nbtn.next { background:linear-gradient(135deg,#84cc16,#4d7c0f); color:#fff; box-shadow:0 4px 0 #3f6212; }
+.nbtn:disabled { opacity:.35; cursor:not-allowed; }
+.pill { align-self:center; font-weight:800; color:#6b7280; font-size:.9rem; }
+/* ============================ CONFETTI ============================ */
+#confetti { position:fixed; inset:0; pointer-events:none; z-index:99; }
+.conf { position:absolute; font-size:1.8rem; animation:fall 2.6s linear forwards; }
+@keyframes fall { to { transform:translateY(110vh) rotate(620deg); opacity:0; } }
+/* ============================ RESPONSIVE ============================ */
+@media (max-width:860px) {
+  .designs { grid-template-columns:repeat(2,1fr); }
+  .dresswrap, .qs { grid-template-columns:1fr; }
+  .hero h2 { font-size:2.1rem; }
+  .hero .lamb { font-size:5rem; }
+  .page h1 { font-size:1.6rem; }
+  .quizbox .q, .storybox .t { font-size:1.4rem; }
+  .callbox .cmd { font-size:1.7rem; }
+  .choice { width:30%; min-width:140px; }
+  .choice.wide { width:46%; }
+  .seqcard { width:140px; }
+  .nail { width:48px; }
+  .board { padding:0 10px 40px; }
+}
+</style></head>
+<body>
+
+<div id="topbar">
+  <div class="brand">🔨 Little Boy Jesus · Meeting 5</div>
+  <div class="tools">
+    <button class="tbtn" onclick="go(0)">🏠 Home</button>
+    <button class="tbtn" onclick="fs()">🖥️ Full Screen</button>
+  </div>
+</div>
+
+<!-- ============ 0 · WELCOME ============ -->
+<section class="page active" id="p0">
+  <div class="hero">
+    <div class="lamb">🐑🔨🍞</div>
+    <div class="kicker">LITTLE LAMB · 2026–2027</div>
+    <h2>Little Boy Jesus</h2>
+    <div class="meta">Meeting 5 · Ages 4–5 · Friday, December 4</div>
+    <div class="starbar">🔨🍞 Jesus was a little boy, just like me, and He helped His family! &nbsp;·&nbsp; ⭐ Little Boy Jesus star · My God III</div>
+    <button class="big wood" onclick="go(1)">🚀 Let's Start!</button>
+    <button class="big blue" onclick="fs()">🖥️ Full Screen</button>
+    <div class="namebox">🐑 Our lamb mascot's name is <input id="mascotIn" placeholder="type the name" oninput="setMascot(this.value)"></div>
+    <div class="howto">
+      <b>📖 How to use this app (1 minute, read first)</b>
+      <ul>
+        <li>Type in the <b>mascot's name</b>. Tap <b>Full Screen</b>, then <b>Let's Start!</b>. There are <b>11 pages</b>; go forward with <b>Next ➡</b> or the <b>→</b> key.</li>
+        <li>Real games with right/wrong answers: <b>Little Boy Jesus thumbs</b>, <b>Carpenter's Tools</b>, <b>Build It in Order</b>, <b>Then and Now</b>, <b>Dress Like Bible Times</b> and <b>Bread in Order</b>. Let a different child take each turn.</li>
+        <li><b>Page 7 (Nose and Ear)</b> is a caller for the circle game. Tap <b>Next action</b> and pass it round.</li>
+        <li>The app supports the Leader's Guide (pp. 55–60). The <b>wood, glue and paint, the dress-up corner and the bread dough</b> are still the lesson.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1 · LITTLE BOY JESUS THUMBS ============ -->
+<section class="page" id="p1">
+  <h1>👍 When Jesus Was a Boy</h1>
+  <div class="sub">Thumbs UP if it's true. Thumbs DOWN if it's silly!</div>
+  <div class="teach">Leader's Guide · <b>Lamb Tales</b> (10 min). Start by explaining that <b>Jesus was a child once, just like them</b>. Ask what things <b>they</b> like to do. Then play this before the story.</div>
+  <div class="score" id="quizScore">Question 1</div>
+  <div class="quizbox">
+    <div class="emoji" id="qEmoji">🧒</div>
+    <div class="q" id="qText">Ready?</div>
+    <div class="fb" id="qFb"></div>
+  </div>
+  <div class="thumbrow">
+    <button class="thumb yes" onclick="answer(true)">👍</button>
+    <button class="thumb no"  onclick="answer(false)">👎</button>
+  </div>
+  <div class="center" style="margin-top:16px"><button class="big gold" onclick="buildQuiz()">🔄 Play Again</button></div>
+</section>
+
+<!-- ============ 2 · THE STORY ============ -->
+<section class="page" id="p2">
+  <h1>📖 When Jesus Was a Little Boy</h1>
+  <div class="sub">A story about Jesus growing up in Nazareth: Luke 2:40, 2:52</div>
+  <div class="teach">Leader's Guide · <b>Lamb Tales</b>: read the printed read-aloud, or tell it from here. The purple lines are the class's cue to <b>join in</b>. Afterwards, tell them: <b>"Today we'll do things little boy Jesus might have done!"</b></div>
+  <div class="dots" id="storyDots"></div>
+  <div class="storybox">
+    <div class="e" id="stE"></div>
+    <div class="t" id="stT"></div>
+    <div class="ref" id="stR"></div>
+    <div class="cue" id="stC"></div>
+  </div>
+  <div class="center">
+    <button class="big blue" onclick="storyStep(-1)">⬅ Back</button>
+    <button class="big" onclick="storyStep(1)">Turn the page ➡</button>
+  </div>
+</section>
+
+<!-- ============ 3 · CARPENTER'S TOOLS ============ -->
+<section class="page" id="p3">
+  <h1>🧰 Carpenter's Tools</h1>
+  <div class="sub">Joseph had a job to do. Which tool does he need?</div>
+  <div class="teach">Leader's Guide · <b>Activity 1: Carpentry Capers</b>. Explain <b>what a carpenter is</b>: someone who makes things from wood. <b>Jesus' daddy Joseph was a carpenter, and Jesus helped him</b> (Mark 6:3, Matthew 13:55).</div>
+  <div class="score" id="tlScore">Round 1 of 6</div>
+  <div class="jobbox"><div class="e" id="tlE"></div><div class="t" id="tlJob"></div></div>
+  <div class="fb" id="tlFb"></div>
+  <div class="choices" id="tlRow"></div>
+  <div class="center" style="margin-top:14px"><button class="big gold" onclick="buildTools()">🔄 Play Again</button></div>
+</section>
+
+<!-- ============ 4 · BUILD IT IN ORDER + HAMMER ============ -->
+<section class="page" id="p4">
+  <h1>🪑 Build It in Order!</h1>
+  <div class="sub">How do we build a little stool? Tap the cards in the right order.</div>
+  <div class="teach">Leader's Guide · <b>Activity 1: Carpentry Capers</b> (p. 57, 10 min): wood scraps, craft sticks, wood glue (sponge brushes!), tempera paint, smocks, newspaper. Our <b>stick mats</b> are on <b>carpenter-mats.pdf</b>.</div>
+  <div class="seqrow" id="seqStool"></div>
+  <div class="chant" id="chantStool"></div>
+  <div class="center"><button class="big gold" onclick="buildStool()">🔄 Mix Them Up</button></div>
+  <h2 class="mini">🔨 Hammer the Nails!</h2>
+  <div class="sub" style="margin-bottom:10px">Tap each nail 3 times: bang, bang, BANG!</div>
+  <div class="board" id="board"></div>
+  <div class="fb" id="nailFb"></div>
+  <div class="center"><button class="big wood" onclick="buildNails()">🔄 New Board</button></div>
+</section>
+
+<!-- ============ 5 · JOSEPH'S WORKSHOP CRAFT ============ -->
+<section class="page" id="p5">
+  <h1>🪵 Joseph's Workshop: Pick Your Project!</h1>
+  <div class="sub">Tap the one you want to build. Then tap each step as you go.</div>
+  <div class="teach">Leader's Guide · <b>Activity 1: Carpentry Capers</b>. Print <b>carpenter-mats.pdf</b>: one mat per child, glued to cardboard. Pour wood glue into small jars, and the children paint it on with <b>sponge brushes</b>. Lay sticks on the dotted shapes, then paint with tempera.</div>
+  <div class="designs" id="designs"></div>
+  <div class="picked" id="picked">👆 Pick a project!</div>
+  <div class="csteps" id="craftSteps"></div>
+</section>
+
+<!-- ============ 6 · NOSE AND EAR ============ -->
+<section class="page" id="p6">
+  <h1>👃 Nose and Ear 👂</h1>
+  <div class="sub">Pass it around the circle. Try not to giggle!</div>
+  <div class="teach">Leader's Guide · <b>Activity 2: Nose and Ear</b> (p. 58, 10 min), an Iranian children's game that may be like games played when Jesus was a boy. Sit in a circle. The leader <b>gently</b> does an action to the child on the right, who passes it on round the circle. Laughing is allowed. Just have fun copying!</div>
+  <div class="callbox">
+    <div class="e" id="nE">🙂</div>
+    <div class="cmd" id="nCmd">Ready?</div>
+    <div class="hint" id="nHint">Tap "Next action!" to start</div>
+  </div>
+  <div class="center">
+    <button class="big blue" onclick="nextAction()">▶️ Next action!</button>
+    <button class="big gold" onclick="giggle()">😂 Somebody giggled!</button>
+  </div>
+  <div class="giggles" id="gig">Giggles: 0</div>
+</section>
+
+<!-- ============ 7 · THEN AND NOW ============ -->
+<section class="page" id="p7">
+  <h1>🏺 Then and Now</h1>
+  <div class="sub">Which one did little Jesus have?</div>
+  <div class="teach">Leader's Guide · ties into <b>Bible Dress-up</b>: life in Nazareth long ago. No electricity, no cars, no screens, but <b>lots of family time, chores and games</b>!</div>
+  <div class="score" id="tnScore">Round 1 of 8</div>
+  <div class="jobbox"><div class="t" id="tnQ">Which one did little Jesus have?</div></div>
+  <div class="fb" id="tnFb"></div>
+  <div class="choices" id="tnRow"></div>
+  <div class="center" style="margin-top:14px"><button class="big gold" onclick="buildTN()">🔄 Play Again</button></div>
+</section>
+
+<!-- ============ 8 · DRESS LIKE BIBLE TIMES ============ -->
+<section class="page" id="p8">
+  <h1>👘 Dress Like Bible Times</h1>
+  <div class="sub">Help our friend get ready to play in Nazareth!</div>
+  <div class="teach">Leader's Guide · <b>Activity 3: Bible Dress-up</b> (p. 59, 15 min): fabric, scarves, old ties for belts, big plain t-shirts, pictures of children in Bible-times clothes. Add simple toys: <b>marbles, pick-up sticks, cloth dolls, wooden bowls and spoons, wooden blocks</b>.</div>
+  <div class="dresswrap">
+    <div class="kidstage" id="kidStage">
+      <svg viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- base kid -->
+        <rect x="88" y="236" width="16" height="56" rx="7" fill="#c68a5a"/>
+        <rect x="116" y="236" width="16" height="56" rx="7" fill="#c68a5a"/>
+        <rect x="70" y="112" width="80" height="126" rx="22" fill="#f1f5f9" stroke="#94a3b8" stroke-width="3"/>
+        <rect x="46" y="120" width="22" height="86" rx="11" fill="#c68a5a"/>
+        <rect x="152" y="120" width="22" height="86" rx="11" fill="#c68a5a"/>
+        <circle cx="110" cy="74" r="40" fill="#c68a5a"/>
+        <path d="M74 64 Q110 18 146 64 Q132 44 110 44 Q88 44 74 64 Z" fill="#3f2a1c"/>
+        <circle cx="96" cy="76" r="4.5" fill="#1f2937"/><circle cx="124" cy="76" r="4.5" fill="#1f2937"/>
+        <path d="M98 92 Q110 102 122 92" fill="none" stroke="#7c2d12" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="96" cy="296" rx="14" ry="7" fill="#c68a5a"/><ellipse cx="124" cy="296" rx="14" ry="7" fill="#c68a5a"/>
+        <!-- tunic -->
+        <g class="layer" id="lyTunic">
+          <path d="M66 112 L154 112 L170 268 L50 268 Z" fill="#e7cfa0" stroke="#8b5a2b" stroke-width="3"/>
+          <path d="M92 112 L92 268 M128 112 L128 268" stroke="#b45309" stroke-width="6" opacity=".55"/>
+          <rect x="40" y="114" width="30" height="62" rx="12" fill="#e7cfa0" stroke="#8b5a2b" stroke-width="3"/>
+          <rect x="150" y="114" width="30" height="62" rx="12" fill="#e7cfa0" stroke="#8b5a2b" stroke-width="3"/>
+        </g>
+        <!-- sash -->
+        <g class="layer" id="lyBelt">
+          <rect x="58" y="176" width="104" height="16" rx="6" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+          <path d="M140 190 L136 222 M146 190 L152 220" stroke="#b91c1c" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <!-- headscarf -->
+        <g class="layer" id="lyScarf">
+          <path d="M64 70 Q110 10 156 70 L166 140 L148 120 L146 72 Q110 52 74 72 L72 120 L54 140 Z" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>
+          <rect x="70" y="52" width="80" height="11" rx="5" fill="#1e40af" transform="rotate(0 110 57)"/>
+        </g>
+        <!-- sandals -->
+        <g class="layer" id="lySandals">
+          <ellipse cx="96" cy="299" rx="18" ry="6" fill="#92400e"/><ellipse cx="124" cy="299" rx="18" ry="6" fill="#92400e"/>
+          <path d="M84 292 L108 292 M112 292 L136 292" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="dpanel">
+      <div class="score" id="drScore">Step 1 of 4</div>
+      <div class="q" id="drQ"></div>
+      <div class="choices" id="drRow"></div>
+      <div class="fb" id="drFb" style="margin-top:12px"></div>
+      <button class="big gold" onclick="buildDress()">🔄 Start Over</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · BAKING BREAD ============ -->
+<section class="page" id="p9">
+  <h1>🍞 Baking Bread</h1>
+  <div class="sub">Jesus helped His mother bake bread. Put the steps in order!</div>
+  <div class="teach">Leader's Guide · <b>Activity 4: Baking Bread</b> (p. 60, 10 min). Each child kneads their own piece of dough, rolls it in oats or seeds, and takes it home in a baggie with the <b>baking instructions</b>. <b>Check allergies first</b>, and tell them: <b>don't eat raw dough!</b></div>
+  <div class="seqrow" id="seqBread"></div>
+  <div class="chant" id="chantBread"></div>
+  <div class="center"><button class="big gold" onclick="buildBread()">🔄 Mix Them Up</button></div>
+  <h2 class="mini">👐 Knead With Me!</h2>
+  <div class="dough-wrap"><div class="dough" id="dough"><div class="coat" id="coat"></div></div></div>
+  <div class="center timer" id="kTimer">30</div>
+  <div class="center"><button class="big wood" id="kBtn" onclick="startKnead()">👐 Knead for 30 seconds!</button></div>
+  <div class="sub" style="margin:12px 0 0">Roll it in…</div>
+  <div class="coats" id="coats"></div>
+  <div class="fb good" style="margin-top:10px">Now you can help at home too! 🏠💛</div>
+</section>
+
+<!-- ============ 10 · GOOD-BAA ============ -->
+<section class="page" id="p10">
+  <h1>🎵 Good-baa, Little Lambs!</h1>
+  <div class="sub">Tap a question, then tap to see the answer</div>
+  <div class="teach">Leader's Guide · <b>Good-baa Little Lambs</b> (5 min). Circle up and ask <b>"How did Jesus help His father?"</b> Give every child a turn. Sing "Jesus Is My Shepherd" (p. 175) and rejoin the Adventurers.</div>
+  <div class="qs" id="qs"></div>
+  <div class="lyrics" id="songLines"></div>
+  <div class="center" style="margin-top:16px">
+    <button class="big" onclick="songAll()">▶️ Sing the Whole Song</button>
+    <button class="big gold" onclick="songReset()">🔄 Again</button>
+  </div>
+  <div class="finish">
+    <div class="big-emo">🐑🔨🍞</div>
+    <h1>Jesus was a little boy just like you! 💛</h1>
+    <p style="font-size:1.4rem;color:#4d7c0f;font-weight:800;margin:14px 0">Well done, Little Lambs! 🎉</p>
+    <button class="big gold" onclick="party()">🎉 Celebrate!</button>
+    <button class="big blue" onclick="go(0)">🏠 Back to Start</button>
+  </div>
+</section>
+
+<div id="nav">
+  <button class="nbtn back" id="btnBack" onclick="go(cur-1)">⬅ Back</button>
+  <span class="pill" id="pagePill">1 / 11</span>
+  <button class="nbtn next" id="btnNext" onclick="go(cur+1)">Next ➡</button>
+</div>
+
+<div id="confetti"></div>
+
+<script>
+/* ===================== HELPERS ===================== */
+const $ = id => document.getElementById(id);
+const shuffle = arr => arr.map(v => [Math.random(), v]).sort((a,b) => a[0]-b[0]).map(p => p[1]);
+const rnd = n => Math.floor(Math.random() * n);
+function flash(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+/* ===================== MASCOT NAME ===================== */
+let mascot = '';
+function setMascot(v){
+  mascot = v.trim();
+  try { localStorage.setItem('ll-mascot', mascot); } catch(e) {}
+  document.querySelectorAll('.mascot').forEach(s => s.textContent = mascot || 'Our lamb');
+}
+
+/* ===================== NAVIGATION ===================== */
+const PAGES = 11;
+let cur = 0;
+function go(n){
+  if (n < 0 || n >= PAGES) return;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $('p' + n).classList.add('active');
+  cur = n;
+  $('pagePill').textContent = (n + 1) + ' / ' + PAGES;
+  $('btnBack').disabled = (n === 0);
+  $('btnNext').disabled = (n === PAGES - 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function fs(){
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen();
+}
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') go(cur + 1);
+  if (e.key === 'ArrowLeft')  go(cur - 1);
+});
+
+/* ===================== SOUNDS (synthesized) ===================== */
+let ac = null;
+function ctx(){ return ac = ac || new (window.AudioContext || window.webkitAudioContext)(); }
+function baa(pitch, vol){
+  try {
+    const a = ctx(), t = a.currentTime, p = pitch || 1, v0 = vol || 0.18;
+    const o = a.createOscillator(), g = a.createGain(), v = a.createOscillator(), vg = a.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(420 * p, t);
+    o.frequency.exponentialRampToValueAtTime(300 * p, t + 0.45);
+    v.frequency.value = 18; vg.gain.value = 26 * p;        /* the wobbly bleat */
+    v.connect(vg); vg.connect(o.frequency);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v0, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1400;
+    o.connect(f); f.connect(g); g.connect(a.destination);
+    o.start(t); v.start(t); o.stop(t + 0.55); v.stop(t + 0.55);
+  } catch(e) {}
+}
+function tone(f1, f2, dur, type, vol){
+  try {
+    const a = ctx(), t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(f1, t);
+    o.frequency.exponentialRampToValueAtTime(f2, t + dur * 0.8);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+  } catch(e) {}
+}
+/* short noise burst: hammer bang / saw */
+function noise(dur, freq, vol){
+  try {
+    const a = ctx(), t = a.currentTime, n = Math.floor(a.sampleRate * dur);
+    const buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    s.buffer = buf; f.type = 'lowpass'; f.frequency.value = freq || 900; g.gain.value = vol || 0.5;
+    s.connect(f); f.connect(g); g.connect(a.destination); s.start(t);
+  } catch(e) {}
+}
+const ding  = () => tone(880, 1320, 0.35);
+const buzz  = () => tone(200, 120, 0.3, 'square');
+const pop   = () => tone(700, 300, 0.12, 'sine', 0.25);
+const bang  = () => { noise(0.18, 1200, 0.6); tone(180, 70, 0.15, 'triangle', 0.3); };
+
+/* ===================== 1 · LITTLE BOY JESUS THUMBS ===================== */
+const FACTS = [
+  { q:'Jesus was once a little boy.',                     a:true,  e:'🧒', why:'Yes! He was a baby, then a little boy, just like you.' },
+  { q:'Jesus lived in a town called Nazareth.',           a:true,  e:'🏘️', why:'Yes! He grew up in Nazareth with Mary and Joseph.' },
+  { q:'Joseph was a carpenter.',                          a:true,  e:'🔨', why:'Yes! The Bible calls Jesus “the carpenter’s son” (Matthew 13:55).' },
+  { q:'Carpenters make things out of wood.',              a:true,  e:'🪵', why:'Yes! Tables, doors, chairs and boxes!' },
+  { q:'Jesus had a TV and a tablet.',                     a:false, e:'📺', why:'No! There was no electricity long ago. He played outside!' },
+  { q:'Jesus helped His family.',                         a:true,  e:'🤝', why:'Yes! He helped Joseph in the workshop and Mary at home.' },
+  { q:'Jesus grew up big, strong and wise.',              a:true,  e:'🌱', why:'Yes! “Jesus grew in wisdom and in size” (Luke 2:52).' },
+  { q:'Children in Bible times had no toys at all.',      a:false, e:'🪀', why:'No! They had marbles, wooden toys, dolls and running games!' },
+  { q:'Jesus loves kids who help at home.',               a:true,  e:'💛', why:'Yes! And He loves YOU, all the time!' }
+];
+let qi = 0, qScore = 0, qLock = false;
+function buildQuiz(){ qi = 0; qScore = 0; qLock = false; renderQuiz(); }
+function renderQuiz(){
+  if (qi >= FACTS.length) {
+    $('qEmoji').textContent = '🏆';
+    $('qText').textContent = 'You got ' + qScore + ' out of ' + FACTS.length + '!';
+    $('qFb').textContent = 'You know so much about little boy Jesus!';
+    $('qFb').className = 'fb good';
+    $('quizScore').textContent = 'All done!';
+    party();
+    return;
+  }
+  const f = FACTS[qi];
+  $('qEmoji').textContent = f.e;
+  $('qText').textContent = f.q;
+  $('qFb').textContent = '';
+  $('qFb').className = 'fb';
+  $('quizScore').textContent = 'Question ' + (qi + 1) + ' of ' + FACTS.length;
+}
+function answer(said){
+  if (qLock || qi >= FACTS.length) return;
+  const f = FACTS[qi], fb = $('qFb');
+  qLock = true;
+  if (said === f.a) { qScore++; fb.textContent = '✅ ' + f.why; fb.className = 'fb good'; ding(); }
+  else              { fb.textContent = '❌ ' + f.why;            fb.className = 'fb bad';  buzz(); }
+  setTimeout(() => { qi++; qLock = false; renderQuiz(); }, 2400);
+}
+
+/* ===================== 2 · THE STORY ===================== */
+const STORY = [
+  { e:'🏘️🌄👦', t:'Long ago, in a little town called Nazareth, there lived a boy named Jesus.', r:'Luke 2:39–40', c:'Everybody: wave hello to Jesus! 👋', s:'party' },
+  { e:'🏠👩👨', t:'Jesus lived with Mary and Joseph in a little house with a flat roof.', r:'', c:'Everybody: make a flat roof with your hands!' },
+  { e:'🏺💧🍞', t:'In the morning, Jesus helped Mary: fetching water from the well, grinding the grain, kneading the bread.', r:'', c:'Everybody: knead, knead, knead!' },
+  { e:'🪚🔨🪵', t:'Joseph was a carpenter. His workshop had a saw, a hammer, a chisel… and sawdust everywhere!', r:'Mark 6:3', c:'Everybody: saw back and forth… then bang-bang!', s:'bang' },
+  { e:'📏🪵👦', t:'Jesus helped Joseph measure, sand and build: tables, doors, and yokes for the oxen.', r:'', c:'Everybody: sand the wood, swish-swish!' },
+  { e:'🏃‍♂️🔵🪀', t:'Jesus played with His friends: running races, rolling marbles, and playing with wooden toys.', r:'', c:'Everybody: run on the spot!' },
+  { e:'📜🙏', t:'Jesus learned God’s words and prayed to His Father in heaven.', r:'', c:'Everybody: fold your hands.' },
+  { e:'🌱🧒➡️👦', t:'Jesus grew taller and wiser, and God was happy with Him.', r:'Luke 2:52', c:'Everybody: crouch down small… and GROW up tall!' },
+  { e:'👦💛🧒', t:'Jesus was a little boy just like you. He knows what it’s like! And you can help your family too.', r:'Luke 2:40', c:'Everybody: give yourself a big hug!', s:'party' }
+];
+let si = 0;
+function renderStory(){
+  const s = STORY[si];
+  $('stE').textContent = s.e;
+  $('stT').textContent = s.t;
+  $('stR').textContent = s.r ? '📜 ' + s.r : '';
+  $('stC').textContent = '👉 ' + s.c;
+  $('storyDots').innerHTML = STORY.map((_, i) => '<span class="dot' + (i <= si ? ' on' : '') + '"></span>').join('');
+}
+function storyStep(d){
+  const n = si + d;
+  if (n < 0 || n >= STORY.length) return;
+  si = n; renderStory();
+  const s = STORY[si].s;
+  if (s === 'bang') bang(); else if (s === 'party') party(); else ding();
+}
+
+/* ===================== 3 · CARPENTER'S TOOLS ===================== */
+const TOOLS = {
+  saw:    { e:'🪚', n:'Saw' },
+  hammer: { e:'🔨', n:'Hammer' },
+  sand:   { e:'<span class="sandp"></span>', n:'Sandpaper' },
+  ruler:  { e:'📏', n:'Ruler' },
+  drill:  { e:'🪛', n:'Drill' },
+  clamp:  { e:'🗜️', n:'Clamp' }
+};
+const JOBS = [
+  { job:'Cut the wood in two',        e:'🪵✂️', tool:'saw' },
+  { job:'Push a nail into the wood',  e:'📌🪵', tool:'hammer' },
+  { job:'Make the wood nice and smooth', e:'🪵✨', tool:'sand' },
+  { job:'Measure how long it is',     e:'↔️🪵', tool:'ruler' },
+  { job:'Make a little hole',         e:'🕳️🪵', tool:'drill' },
+  { job:'Hold the wood still',        e:'✋🪵', tool:'clamp' }
+];
+let tlList = [], tli = 0, tlScore = 0, tlLock = false, tlFirst = true;
+function buildTools(){ tlList = shuffle(JOBS); tli = 0; tlScore = 0; renderTools(); }
+function renderTools(){
+  tlLock = false; tlFirst = true;
+  if (tli >= tlList.length) {
+    $('tlScore').textContent = 'All done! ' + tlScore + ' out of ' + tlList.length + '!';
+    $('tlE').textContent = '🧰👦';
+    $('tlJob').textContent = 'You’d be a great helper in Joseph’s workshop!';
+    $('tlRow').innerHTML = '';
+    $('tlFb').textContent = 'Jesus helped Joseph with tools just like these!'; $('tlFb').className = 'fb good';
+    party();
+    return;
+  }
+  const j = tlList[tli];
+  const others = shuffle(Object.keys(TOOLS).filter(k => k !== j.tool)).slice(0, 2);
+  $('tlScore').textContent = 'Round ' + (tli + 1) + ' of ' + tlList.length;
+  $('tlE').textContent = j.e;
+  $('tlJob').textContent = j.job;
+  $('tlFb').textContent = ''; $('tlFb').className = 'fb';
+  const row = $('tlRow');
+  row.innerHTML = '';
+  shuffle([j.tool, ...others]).forEach(k => {
+    const t = TOOLS[k], b = document.createElement('button');
+    b.className = 'choice';
+    b.innerHTML = '<div class="e">' + t.e + '</div><div class="t">' + t.n + '</div>';
+    b.onclick = () => {
+      if (tlLock) return;
+      if (k === j.tool) {
+        tlLock = true; b.classList.add('right');
+        k === 'hammer' ? bang() : ding();
+        if (tlFirst) tlScore++;
+        $('tlFb').textContent = '✅ Yes! The ' + t.n.toLowerCase() + '!'; $('tlFb').className = 'fb good';
+        setTimeout(() => { tli++; renderTools(); }, 1500);
+      } else {
+        tlFirst = false; flash(b, 'bad'); buzz();
+        $('tlFb').textContent = '❌ Hmm, which tool does that job?'; $('tlFb').className = 'fb bad';
+      }
+    };
+    row.appendChild(b);
+  });
+}
+
+/* ===================== SEQUENCE ENGINE (stool + bread) ===================== */
+function makeSeq(rowId, chantId, steps, doneMsg){
+  let next = 0;
+  const row = $(rowId);
+  row.innerHTML = '';
+  $(chantId).textContent = '';
+  shuffle(steps.map((s, idx) => ({ ...s, idx }))).forEach(s => {
+    const d = document.createElement('div');
+    d.className = 'seqcard';
+    d.innerHTML = '<div class="ord"></div><div class="e">' + s.e + '</div><div class="t">' + s.t + '</div>';
+    d.onclick = () => {
+      if (d.classList.contains('done')) return;
+      if (s.idx === next) {
+        d.classList.add('done');
+        d.querySelector('.ord').textContent = next + 1;
+        next++; ding();
+        $(chantId).textContent = steps.slice(0, next).map(x => x.t).join(' → ');
+        if (next === steps.length) { $(chantId).textContent = doneMsg; party(); }
+      } else {
+        flash(d, 'bad'); buzz();
+      }
+    };
+    row.appendChild(d);
+  });
+}
+
+/* ===================== 4 · BUILD IT IN ORDER + HAMMER ===================== */
+const STOOL = [
+  { e:'📏', t:'Measure' },
+  { e:'🪚', t:'Saw' },
+  { e:'<span class="sandp"></span>', t:'Sand' },
+  { e:'🔨', t:'Hammer' },
+  { e:'🎨', t:'Paint' }
+];
+function buildStool(){ makeSeq('seqStool', 'chantStool', STOOL, '🪑 You built a stool, just like Jesus and Joseph!'); }
+const NAIL_H = [0, 34, 70, 108];           /* shaft height above the board, per taps left */
+let nails = [];
+function buildNails(){
+  const b = $('board');
+  b.innerHTML = '';
+  nails = [];
+  $('nailFb').textContent = ''; $('nailFb').className = 'fb';
+  for (let i = 0; i < 5; i++) {
+    const n = document.createElement('div');
+    n.className = 'nail';
+    n.innerHTML = '<div class="shaft" style="height:' + NAIL_H[3] + 'px"><div class="head"></div></div>';
+    const st = { left:3, el:n };
+    n.onclick = () => {
+      if (st.left === 0) return;
+      st.left--;
+      n.querySelector('.shaft').style.height = NAIL_H[st.left] + 'px';
+      flash(n, 'hit'); bang();
+      if (st.left === 0) {
+        n.classList.add('down');
+        const done = nails.filter(x => x.left === 0).length;
+        if (done === nails.length) { $('nailFb').textContent = '🎉 All the nails are in! Good work, carpenter!'; $('nailFb').className = 'fb good'; party(); }
+        else { $('nailFb').textContent = '🔨 ' + done + ' down, ' + (nails.length - done) + ' to go!'; $('nailFb').className = 'fb good'; }
+      }
+    };
+    nails.push(st);
+    b.appendChild(n);
+  }
+}
+
+/* ===================== 5 · JOSEPH'S WORKSHOP CRAFT ===================== */
+const DESIGNS = [
+  { e:'🌾👶', t:'Manger for Baby Jesus', x:'Glue the crossed legs first, then the sticks for the box. Tuck in a little cloth baby Jesus!' },
+  { e:'🏠', t:'Nazareth House',         x:'Sticks side by side make the walls. Add a FLAT roof, and a little ladder up to the roof!' },
+  { e:'⛵', t:'Fishing Boat',           x:'Sticks side by side make the boat. Glue on a paper sail.' },
+  { e:'🪑', t:'Little Stool',           x:'Sticks across make the seat. Add the legs underneath.' },
+  { e:'⭐', t:'Star',                   x:'Five big sticks: overlap the ends where the dots show.' },
+  { e:'🖼️', t:'“I’m Growing” Frame',    x:'Four sticks make a square frame. Draw yourself in the middle: “I’m growing like Jesus!” (Luke 2:52)' }
+];
+function buildDesigns(){
+  const c = $('designs');
+  c.innerHTML = '';
+  DESIGNS.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'design';
+    el.innerHTML = '<div class="e">' + d.e + '</div><div class="t">' + d.t + '</div>';
+    el.onclick = () => {
+      document.querySelectorAll('.design').forEach(x => x.classList.remove('on'));
+      el.classList.add('on'); ding();
+      $('picked').textContent = '🪵 Let’s build: ' + d.t + '!';
+      renderCraftSteps(d);
+    };
+    c.appendChild(el);
+  });
+}
+function renderCraftSteps(d){
+  const steps = [
+    { e:'🗺️', b:'Get your <b>' + d.t + '</b> mat. It’s glued on cardboard.' },
+    { e:'🧽', b:'Dip the sponge brush in the glue jar and paint glue on the dotted shapes.' },
+    { e:'🪵', b:'Lay a stick on each dotted shape.' },
+    { e:'✋', b:'Press it down and count: 1-2-3-4-5!' },
+    { e:'💡', b:d.x },
+    { e:'🎨', b:'Paint it with tempera paint, any colours you like!' },
+    { e:'⏳', b:'Let it dry. You made it just like a carpenter!' }
+  ];
+  const c = $('craftSteps');
+  c.innerHTML = '';
+  steps.forEach((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'cstep';
+    el.innerHTML = '<div class="n">' + (i + 1) + '</div><div class="e">' + s.e + '</div><div class="b">' + s.b + '</div>';
+    el.onclick = () => { el.classList.add('on'); i === 3 ? bang() : ding(); if (i === steps.length - 1) party(); };
+    c.appendChild(el);
+  });
+}
+
+/* ===================== 6 · NOSE AND EAR ===================== */
+const ACTIONS = [
+  { e:'😝', c:'Make a funny face!' },
+  { e:'👃', c:'Touch your nose!' },
+  { e:'👂', c:'Gently wiggle your ear!' },
+  { e:'🙆', c:'Pat your head!' },
+  { e:'🐡', c:'Puff out your cheeks!' },
+  { e:'😉', c:'Blink 3 times!' },
+  { e:'🤭', c:'Tickle-poke your own tummy!' },
+  { e:'🐰', c:'Rub your nose like a bunny!' }
+];
+let lastAct = -1, giggles = 0;
+function nextAction(){
+  let i;
+  do { i = rnd(ACTIONS.length); } while (i === lastAct && ACTIONS.length > 1);
+  lastAct = i;
+  const a = ACTIONS[i];
+  $('nE').textContent = a.e; flash($('nE'), 'e');
+  $('nCmd').textContent = a.c;
+  $('nHint').textContent = '👉 Pass it to the friend on your right… try not to giggle!';
+  pop();
+}
+function giggle(){ giggles++; $('gig').textContent = 'Giggles: ' + giggles + ' ' + '😂'.repeat(Math.min(giggles, 10)); tone(500, 900, 0.25, 'triangle', 0.22); }
+
+/* ===================== 7 · THEN AND NOW ===================== */
+const TN = [
+  { y:{ e:'🪔', t:'Oil lamp' },        n:{ e:'💡', t:'Light bulb' } },
+  { y:{ e:'🏺', t:'Clay water jar' },  n:{ e:'🧊', t:'Ice from the freezer' } },
+  { y:{ e:'🩴', t:'Sandals' },          n:{ e:'👟', t:'Sneakers' } },
+  { y:{ e:'🫏', t:'Donkey' },           n:{ e:'🚗', t:'Car' } },
+  { y:{ e:'📜', t:'Scroll' },           n:{ e:'📱', t:'Tablet' } },
+  { y:{ e:'🔵🟢🔴', t:'Marbles' },      n:{ e:'🎮', t:'Video game' } },
+  { y:{ e:'🪣', t:'Bucket at the well' }, n:{ e:'🧃', t:'Juice box' } },
+  { y:{ e:'🥄', t:'Wooden spoon' },     n:{ e:'<span class="micro"></span>', t:'Microwave' } }
+];
+let tnList = [], tni = 0, tnScore = 0, tnLock = false, tnFirst = true;
+function buildTN(){ tnList = shuffle(TN); tni = 0; tnScore = 0; renderTN(); }
+function renderTN(){
+  tnLock = false; tnFirst = true;
+  if (tni >= tnList.length) {
+    $('tnScore').textContent = 'All done! ' + tnScore + ' out of ' + tnList.length + '!';
+    $('tnQ').textContent = '🏺🪔📜 Life in Nazareth, long ago!';
+    $('tnRow').innerHTML = '';
+    $('tnFb').textContent = 'No screens, but LOTS of family time and fun!'; $('tnFb').className = 'fb good';
+    party();
+    return;
+  }
+  const r = tnList[tni];
+  $('tnScore').textContent = 'Round ' + (tni + 1) + ' of ' + tnList.length;
+  $('tnQ').textContent = 'Which one did little Jesus have?';
+  $('tnFb').textContent = ''; $('tnFb').className = 'fb';
+  const row = $('tnRow');
+  row.innerHTML = '';
+  shuffle([{ ...r.y, ok:true }, { ...r.n, ok:false }]).forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'choice wide';
+    b.innerHTML = '<div class="e">' + o.e + '</div><div class="t">' + o.t + '</div>';
+    b.onclick = () => {
+      if (tnLock) return;
+      if (o.ok) {
+        tnLock = true; b.classList.add('right'); ding();
+        if (tnFirst) tnScore++;
+        $('tnFb').textContent = '✅ Yes! Jesus had a ' + o.t.toLowerCase() + '!'; $('tnFb').className = 'fb good';
+        setTimeout(() => { tni++; renderTN(); }, 1500);
+      } else {
+        tnFirst = false; flash(b, 'bad'); buzz();
+        $('tnFb').textContent = '❌ That’s from today! Long ago they didn’t have that.'; $('tnFb').className = 'fb bad';
+      }
+    };
+    row.appendChild(b);
+  });
+}
+
+/* ===================== 8 · DRESS LIKE BIBLE TIMES ===================== */
+const DRESS = [
+  { q:'What will he wear?',       layer:'lyTunic',   y:{ e:'👘', t:'A long tunic' },     n:{ e:'👕', t:'A t-shirt with a logo' } },
+  { q:'What goes round his middle?', layer:'lyBelt', y:{ e:'🎗️', t:'A cloth belt (sash)' }, n:{ e:'🧥', t:'A zipper hoodie' } },
+  { q:'What goes on his head?',   layer:'lyScarf',   y:{ e:'🧣', t:'A headscarf' },      n:{ e:'🧢', t:'A baseball cap' } },
+  { q:'What goes on his feet?',   layer:'lySandals', y:{ e:'🩴', t:'Sandals' },          n:{ e:'👢', t:'Rain boots' } }
+];
+let dri = 0, drLock = false;
+function buildDress(){
+  dri = 0;
+  DRESS.forEach(d => $(d.layer).classList.remove('on'));
+  renderDress();
+}
+function renderDress(){
+  drLock = false;
+  $('drFb').textContent = ''; $('drFb').className = 'fb';
+  if (dri >= DRESS.length) {
+    $('drScore').textContent = 'All dressed!';
+    $('drQ').textContent = '🎉 Ready to play in Nazareth!';
+    $('drRow').innerHTML = '';
+    $('drFb').textContent = 'Now YOU try it in the dress-up corner!'; $('drFb').className = 'fb good';
+    party();
+    return;
+  }
+  const d = DRESS[dri];
+  $('drScore').textContent = 'Step ' + (dri + 1) + ' of ' + DRESS.length;
+  $('drQ').textContent = d.q;
+  const row = $('drRow');
+  row.innerHTML = '';
+  shuffle([{ ...d.y, ok:true }, { ...d.n, ok:false }]).forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'choice';
+    b.innerHTML = '<div class="e">' + o.e + '</div><div class="t">' + o.t + '</div>';
+    b.onclick = () => {
+      if (drLock) return;
+      if (o.ok) {
+        drLock = true; b.classList.add('right'); ding();
+        $(d.layer).classList.add('on');
+        $('drFb').textContent = '✅ Just like Bible times!'; $('drFb').className = 'fb good';
+        setTimeout(() => { dri++; renderDress(); }, 1300);
+      } else {
+        flash(b, 'bad'); buzz();
+        $('drFb').textContent = '❌ That’s from today. Try the other one!'; $('drFb').className = 'fb bad';
+      }
+    };
+    row.appendChild(b);
+  });
+}
+
+/* ===================== 9 · BAKING BREAD ===================== */
+const BREAD = [
+  { e:'🌾💧', t:'Flour, water, yeast' },
+  { e:'🥣', t:'Mix' },
+  { e:'👐', t:'Knead' },
+  { e:'⏳', t:'Let it rise' },
+  { e:'🔥🍞', t:'Bake' }
+];
+function buildBread(){ makeSeq('seqBread', 'chantBread', BREAD, '🍞 Yum! Fresh bread, just like Mary and Jesus made!'); }
+let kTimer = null;
+function startKnead(){
+  if (kTimer) return;
+  let left = 30;
+  $('dough').classList.add('knead');
+  $('kBtn').disabled = true;
+  $('kTimer').textContent = left;
+  kTimer = setInterval(() => {
+    left--;
+    $('kTimer').textContent = left > 0 ? left : '🍞 Done!';
+    if (left > 0 && left % 3 === 0) pop();
+    if (left <= 0) {
+      clearInterval(kTimer); kTimer = null;
+      $('dough').classList.remove('knead');
+      $('kBtn').disabled = false;
+      party();
+    }
+  }, 1000);
+}
+const COATS = [
+  { n:'Oats',            e:'🌾', c:'🟫' },
+  { n:'Sunflower seeds', e:'🌻', c:'🔸' },
+  { n:'Flax seeds',      e:'🟤', c:'🟤' }
+];
+function buildCoats(){
+  const c = $('coats');
+  c.innerHTML = '';
+  COATS.forEach(k => {
+    const b = document.createElement('button');
+    b.className = 'coatbtn';
+    b.textContent = k.e + ' ' + k.n;
+    b.onclick = () => {
+      document.querySelectorAll('.coatbtn').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); pop();
+      $('coat').textContent = k.c.repeat(36);
+    };
+    c.appendChild(b);
+  });
+}
+
+/* ===================== 10 · QUESTIONS + SONG ===================== */
+const QS = [
+  { q:'How did Jesus help His father?', a:'In the carpenter shop: measuring, sanding and building! 🔨🪵' },
+  { q:'How did Jesus help His mother?', a:'Fetching water, grinding grain, baking bread! 🏺🍞' },
+  { q:'How can YOU help your family this week?', a:'Everybody gets a turn to answer! 🧹🧺🍽️' }
+];
+function buildQs(){
+  const c = $('qs');
+  c.innerHTML = '';
+  QS.forEach(x => {
+    const d = document.createElement('div');
+    d.className = 'qcard';
+    d.innerHTML = '<div class="q">' + x.q + '</div><div class="a">tap for the answer</div>';
+    d.onclick = () => { d.classList.add('on'); d.querySelector('.a').textContent = x.a; ding(); };
+    c.appendChild(d);
+  });
+}
+const SONG = [
+  { w:'I’m a little lamb today;',            act:'Crouch down small' },
+  { w:'Jesus is my Shepherd.',               act:'Hook your arm like a staff' },
+  { w:'My Shepherd loves me day to day;',    act:'Hands on your heart' },
+  { w:'Jesus is my Shepherd.',               act:'Hook your arm like a staff' },
+  { w:'I will follow where He leads;',       act:'March on the spot' },
+  { w:'He gives me everything I need;',      act:'Open both hands' },
+  { w:'I’m a little lamb today,',            act:'Crouch down small' },
+  { w:'Jesus is my Shepherd.',               act:'Arms up high!' }
+];
+function buildSong(){
+  const c = $('songLines');
+  c.innerHTML = '';
+  SONG.forEach((s, i) => {
+    const d = document.createElement('div');
+    d.className = 'lyr';
+    d.id = 's' + i;
+    d.innerHTML = '<span class="w">' + s.w + '</span><span class="act2">👉 ' + s.act + '</span>';
+    d.onclick = () => { d.classList.add('on'); ding(); };
+    c.appendChild(d);
+  });
+}
+function songAll(){
+  songReset();
+  SONG.forEach((_, i) => setTimeout(() => {
+    $('s' + i).classList.add('on');
+    ding();
+    if (i === SONG.length - 1) setTimeout(party, 400);
+  }, i * 1000));
+}
+function songReset(){ document.querySelectorAll('.lyr').forEach(v => v.classList.remove('on')); }
+
+/* ===================== CONFETTI ===================== */
+function party(){
+  const box = $('confetti');
+  const bits = ['💛','⭐','🎉','✨','🐑','🔨','🍞','🪵'];
+  for (let i = 0; i < 32; i++) {
+    const s = document.createElement('span');
+    s.className = 'conf';
+    s.textContent = bits[rnd(bits.length)];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = '-50px';
+    s.style.animationDelay = (Math.random() * 0.6) + 's';
+    box.appendChild(s);
+    setTimeout(() => s.remove(), 3400);
+  }
+  ding();
+}
+
+/* ===================== INIT ===================== */
+try { const m = localStorage.getItem('ll-mascot'); if (m) { $('mascotIn').value = m; } } catch(e) {}
+setMascot($('mascotIn').value);
+buildQuiz(); renderStory(); buildTools(); buildStool(); buildNails(); buildDesigns();
+buildTN(); buildDress(); buildBread(); buildCoats(); buildQs(); buildSong(); go(0);
+</script>
+</body></html>
