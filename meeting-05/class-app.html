@@ -202,20 +202,8 @@ h2.mini { text-align:center; color:#b45309; font-size:1.4rem; margin:22px 0 4px;
 .kidstage .layer.on { opacity:1; }
 .dpanel { background:#fff; border:5px solid #c8a27a; border-radius:24px; padding:20px; text-align:center; }
 .dpanel .q { font-size:1.6rem; font-weight:800; color:#7c4a1e; margin-bottom:14px; min-height:2.2em; }
-/* ============================ BREAD ============================ */
-.dough-wrap { text-align:center; margin:6px 0 10px; }
-.dough {
-  display:inline-block; width:180px; height:130px; border-radius:50% 50% 46% 46%;
-  background:radial-gradient(circle at 35% 30%,#fff7e6,#f3d9a7 60%,#e2b874); border:4px solid #c9974f;
-  position:relative; box-shadow:0 8px 0 rgba(0,0,0,.08);
-}
-.dough.knead { animation:squish .5s ease-in-out infinite; }
-@keyframes squish { 0%,100%{transform:scale(1,1);} 50%{transform:scale(1.18,.78);} }
-.dough .coat { position:absolute; inset:0; display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:2px; font-size:1.05rem; overflow:hidden; border-radius:inherit; }
+/* ============================ HELPING MARY ============================ */
 .timer { font-size:2.4rem; font-weight:800; color:#b45309; min-height:1.3em; }
-.coats { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
-.coatbtn { font-family:inherit; font-size:1.2rem; font-weight:800; padding:10px 18px; border-radius:18px; border:4px solid #e7d2b4; background:#fff; cursor:pointer; }
-.coatbtn.on { border-color:#84cc16; background:#f7fee7; }
 /* ============================ SONG / QUESTIONS ============================ */
 .lyrics { max-width:760px; margin:0 auto; }
 .lyr {
@@ -278,11 +266,11 @@ h2.mini { text-align:center; color:#b45309; font-size:1.4rem; margin:22px 0 4px;
 <!-- ============ 0 · WELCOME ============ -->
 <section class="page active" id="p0">
   <div class="hero">
-    <div class="lamb">🐑🔨🍞</div>
+    <div class="lamb">🐑🔨🏠</div>
     <div class="kicker">LITTLE LAMB · 2026–2027</div>
     <h2>Little Boy Jesus</h2>
     <div class="meta">Meeting 5 · Ages 4–5 · Sabbath, December 5</div>
-    <div class="starbar">🔨🍞 Jesus was a little boy, just like me, and He helped His family! &nbsp;·&nbsp; ⭐ Little Boy Jesus star · My God III</div>
+    <div class="starbar">🔨🏠 Jesus was a little boy, just like me, and He helped His family! &nbsp;·&nbsp; ⭐ Little Boy Jesus star · My God III</div>
     <button class="big wood" onclick="go(1)">🚀 Let's Start!</button>
     <button class="big blue" onclick="fs()">🖥️ Full Screen</button>
     <div class="namebox">🐑 Our lamb mascot's name is <input id="mascotIn" placeholder="type the name" oninput="setMascot(this.value)"></div>
@@ -290,9 +278,9 @@ h2.mini { text-align:center; color:#b45309; font-size:1.4rem; margin:22px 0 4px;
       <b>📖 How to use this app (1 minute, read first)</b>
       <ul>
         <li>Type in the <b>mascot's name</b>. Tap <b>Full Screen</b>, then <b>Let's Start!</b>. There are <b>11 pages</b>; go forward with <b>Next ➡</b> or the <b>→</b> key.</li>
-        <li>Real games with right/wrong answers: <b>Little Boy Jesus thumbs</b>, <b>Carpenter's Tools</b>, <b>Build It in Order</b>, <b>Then and Now</b>, <b>Dress Like Bible Times</b> and <b>Bread in Order</b>. Let a different child take each turn.</li>
+        <li>Real games with right/wrong answers: <b>Little Boy Jesus thumbs</b>, <b>Carpenter's Tools</b>, <b>Build It in Order</b>, <b>Then and Now</b>, <b>Dress Like Bible Times</b> and <b>Helper or Not?</b>. Let a different child take each turn.</li>
         <li><b>Page 7 (Nose and Ear)</b> is a caller for the circle game. Tap <b>Next action</b> and pass it round.</li>
-        <li>The app supports the Leader's Guide (pp. 55–60). The <b>wood, glue and paint, the dress-up corner and the bread dough</b> are still the lesson.</li>
+        <li>The app supports the Leader's Guide (pp. 55–60). The <b>craft sticks, glue and paint</b> are still the lesson.</li>
       </ul>
     </div>
   </div>
@@ -404,7 +392,7 @@ h2.mini { text-align:center; color:#b45309; font-size:1.4rem; margin:22px 0 4px;
 <section class="page" id="p8">
   <h1>👘 Dress Like Bible Times</h1>
   <div class="sub">Help our friend get ready to play in Nazareth!</div>
-  <div class="teach">Leader's Guide · <b>Activity 3: Bible Dress-up</b> (p. 59, 15 min): fabric, scarves, old ties for belts, big plain t-shirts, pictures of children in Bible-times clothes. Add simple toys: <b>marbles, pick-up sticks, cloth dolls, wooden bowls and spoons, wooden blocks</b>.</div>
+  <div class="teach">Leader's Guide · <b>Bible Dress-up</b>, on the screen today: tap each piece to dress the child the way children in Nazareth dressed. Ask: <b>"What do YOU wear that is different?"</b></div>
   <div class="dresswrap">
     <div class="kidstage" id="kidStage">
       <svg viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg">
@@ -453,21 +441,20 @@ h2.mini { text-align:center; color:#b45309; font-size:1.4rem; margin:22px 0 4px;
   </div>
 </section>
 
-<!-- ============ 9 · BAKING BREAD ============ -->
+<!-- ============ 9 · HELPING MARY ============ -->
 <section class="page" id="p9">
-  <h1>🍞 Baking Bread</h1>
-  <div class="sub">Jesus helped His mother bake bread. Put the steps in order!</div>
-  <div class="teach">Leader's Guide · <b>Activity 4: Baking Bread</b> (p. 60, 10 min). Each child kneads their own piece of dough, rolls it in oats or seeds, and takes it home in a baggie with the <b>baking instructions</b>. <b>Check allergies first</b>, and tell them: <b>don't eat raw dough!</b></div>
-  <div class="seqrow" id="seqBread"></div>
-  <div class="chant" id="chantBread"></div>
-  <div class="center"><button class="big gold" onclick="buildBread()">🔄 Mix Them Up</button></div>
-  <h2 class="mini">👐 Knead With Me!</h2>
-  <div class="dough-wrap"><div class="dough" id="dough"><div class="coat" id="coat"></div></div></div>
-  <div class="center timer" id="kTimer">30</div>
-  <div class="center"><button class="big wood" id="kBtn" onclick="startKnead()">👐 Knead for 30 seconds!</button></div>
-  <div class="sub" style="margin:12px 0 0">Roll it in…</div>
-  <div class="coats" id="coats"></div>
-  <div class="fb good" style="margin-top:10px">Now you can help at home too! 🏠💛</div>
+  <h1>🏠 Helping Mary</h1>
+  <div class="sub">Jesus helped His mother at home. Is this child helping?</div>
+  <div class="teach">Ties into Lamb Tales: <b>Jesus helped His father AND His mother</b>. Play <b>Helper or Not?</b>, then press <b>Act It Out!</b> and everybody acts out the job together. Ask: <b>"How do YOU help at home?"</b></div>
+  <div class="score" id="hpScore">Round 1 of 8</div>
+  <div class="jobbox"><div class="e" id="hpE"></div><div class="t" id="hpQ"></div></div>
+  <div class="fb" id="hpFb"></div>
+  <div class="choices" id="hpRow"></div>
+  <div class="center" style="margin-top:10px"><button class="big gold" onclick="buildHelp()">🔄 Play Again</button></div>
+  <h2 class="mini">🎭 Act It Out!</h2>
+  <div class="jobbox"><div class="e" id="actE">🏺</div><div class="t" id="actT">Press the button for a job!</div></div>
+  <div class="center timer" id="actTimer"></div>
+  <div class="center"><button class="big wood" id="actBtn" onclick="actOut()">🎭 Act It Out!</button></div>
 </section>
 
 <!-- ============ 10 · GOOD-BAA ============ -->
@@ -482,7 +469,7 @@ h2.mini { text-align:center; color:#b45309; font-size:1.4rem; margin:22px 0 4px;
     <button class="big gold" onclick="songReset()">🔄 Again</button>
   </div>
   <div class="finish">
-    <div class="big-emo">🐑🔨🍞</div>
+    <div class="big-emo">🐑🔨🏠</div>
     <h1>Jesus was a little boy just like you! 💛</h1>
     <p style="font-size:1.4rem;color:#4d7c0f;font-weight:800;margin:14px 0">Well done, Little Lambs! 🎉</p>
     <button class="big gold" onclick="party()">🎉 Celebrate!</button>
@@ -628,7 +615,7 @@ function answer(said){
 const STORY = [
   { e:'🏘️🌄👦', t:'Long ago, in a little town called Nazareth, there lived a boy named Jesus.', r:'Luke 2:39–40', c:'Everybody: wave hello to Jesus! 👋', s:'party' },
   { e:'🏠👩👨', t:'Jesus lived with Mary and Joseph in a little house with a flat roof.', r:'', c:'Everybody: make a flat roof with your hands!' },
-  { e:'🏺💧🍞', t:'In the morning, Jesus helped Mary: fetching water from the well, grinding the grain, kneading the bread.', r:'', c:'Everybody: knead, knead, knead!' },
+  { e:'🏺💧🧹', t:'In the morning, Jesus helped Mary: fetching water from the well, grinding the grain, sweeping the house.', r:'', c:'Everybody: carry the water jar on your head!' },
   { e:'🪚🔨🪵', t:'Joseph was a carpenter. His workshop had a saw, a hammer, a chisel… and sawdust everywhere!', r:'Mark 6:3', c:'Everybody: saw back and forth… then bang-bang!', s:'bang' },
   { e:'📏🪵👦', t:'Jesus helped Joseph measure, sand and build: tables, doors, and yokes for the oxen.', r:'', c:'Everybody: sand the wood, swish-swish!' },
   { e:'🏃‍♂️🔵🪀', t:'Jesus played with His friends: running races, rolling marbles, and playing with wooden toys.', r:'', c:'Everybody: run on the spot!' },
@@ -712,7 +699,7 @@ function renderTools(){
   });
 }
 
-/* ===================== SEQUENCE ENGINE (stool + bread) ===================== */
+/* ===================== SEQUENCE ENGINE (stool) ===================== */
 function makeSeq(rowId, chantId, steps, doneMsg){
   let next = 0;
   const row = $(rowId);
@@ -915,7 +902,7 @@ function renderDress(){
     $('drScore').textContent = 'All dressed!';
     $('drQ').textContent = '🎉 Ready to play in Nazareth!';
     $('drRow').innerHTML = '';
-    $('drFb').textContent = 'Now YOU try it in the dress-up corner!'; $('drFb').className = 'fb good';
+    $('drFb').textContent = 'You look just like a child from Bible times!'; $('drFb').className = 'fb good';
     party();
     return;
   }
@@ -944,59 +931,86 @@ function renderDress(){
   });
 }
 
-/* ===================== 9 · BAKING BREAD ===================== */
-const BREAD = [
-  { e:'🌾💧', t:'Flour, water, yeast' },
-  { e:'🥣', t:'Mix' },
-  { e:'👐', t:'Knead' },
-  { e:'⏳', t:'Let it rise' },
-  { e:'🔥🍞', t:'Bake' }
+/* ===================== 9 · HELPING MARY ===================== */
+const HELP = [
+  { e:'🧸📦', q:'Putting the toys away', ok:true,  why:'Tidying up helps the whole family!' },
+  { e:'🏺💧', q:'Carrying water for Mom, like Jesus did', ok:true,  why:'Jesus fetched water from the well!' },
+  { e:'🧸💥', q:'Throwing toys all over the floor', ok:false, why:'That makes more work for Mom!' },
+  { e:'🍽️', q:'Setting the table for dinner', ok:true,  why:'A big help before mealtime!' },
+  { e:'🧹', q:'Sweeping the floor', ok:true,  why:'Jesus might have swept the house too!' },
+  { e:'😤🙅', q:'Saying "No! I won’t!" when Mom asks', ok:false, why:'Helpers say "Yes, I can help!"' },
+  { e:'👶🎵', q:'Singing to the baby so she stops crying', ok:true,  why:'Being kind to little ones is helping!' },
+  { e:'👟🛏️', q:'Jumping on the bed with muddy shoes', ok:false, why:'Oops! That makes a mess!' },
+  { e:'🧺👕', q:'Helping fold the laundry', ok:true,  why:'Great helper hands!' },
+  { e:'🐕🥣', q:'Feeding the pet', ok:true,  why:'Taking care of animals helps the family!' }
 ];
-function buildBread(){ makeSeq('seqBread', 'chantBread', BREAD, '🍞 Yum! Fresh bread, just like Mary and Jesus made!'); }
-let kTimer = null;
-function startKnead(){
-  if (kTimer) return;
-  let left = 30;
-  $('dough').classList.add('knead');
-  $('kBtn').disabled = true;
-  $('kTimer').textContent = left;
-  kTimer = setInterval(() => {
-    left--;
-    $('kTimer').textContent = left > 0 ? left : '🍞 Done!';
-    if (left > 0 && left % 3 === 0) pop();
-    if (left <= 0) {
-      clearInterval(kTimer); kTimer = null;
-      $('dough').classList.remove('knead');
-      $('kBtn').disabled = false;
-      party();
-    }
-  }, 1000);
-}
-const COATS = [
-  { n:'Oats',            e:'🌾', c:'🟫' },
-  { n:'Sunflower seeds', e:'🌻', c:'🔸' },
-  { n:'Flax seeds',      e:'🟤', c:'🟤' }
-];
-function buildCoats(){
-  const c = $('coats');
-  c.innerHTML = '';
-  COATS.forEach(k => {
+let hpList = [], hpi = 0, hpScore = 0, hpLock = false, hpFirst = true;
+function buildHelp(){ hpList = shuffle(HELP).slice(0, 8); hpi = 0; hpScore = 0; renderHelp(); }
+function renderHelp(){
+  hpLock = false; hpFirst = true;
+  const row = $('hpRow'); row.innerHTML = '';
+  if (hpi >= hpList.length) {
+    $('hpScore').textContent = 'All done! ' + hpScore + ' out of ' + hpList.length + '!';
+    $('hpE').textContent = '👦💛👩';
+    $('hpQ').textContent = 'You are a great helper, just like Jesus!';
+    $('hpFb').textContent = 'Jesus helped His mother, and you can help yours!'; $('hpFb').className = 'fb good';
+    party();
+    return;
+  }
+  const h = hpList[hpi];
+  $('hpScore').textContent = 'Round ' + (hpi + 1) + ' of ' + hpList.length;
+  $('hpE').textContent = h.e;
+  $('hpQ').textContent = h.q;
+  $('hpFb').textContent = ''; $('hpFb').className = 'fb';
+  [[true, '👍', 'Helping!'], [false, '👎', 'Not helping']].forEach(([v, e, t]) => {
     const b = document.createElement('button');
-    b.className = 'coatbtn';
-    b.textContent = k.e + ' ' + k.n;
+    b.className = 'choice';
+    b.innerHTML = '<div class="e">' + e + '</div><div class="t">' + t + '</div>';
     b.onclick = () => {
-      document.querySelectorAll('.coatbtn').forEach(x => x.classList.remove('on'));
-      b.classList.add('on'); pop();
-      $('coat').textContent = k.c.repeat(36);
+      if (hpLock) return;
+      if (v === h.ok) {
+        hpLock = true; b.classList.add('right'); ding();
+        if (hpFirst) hpScore++;
+        $('hpFb').textContent = '✅ ' + h.why; $('hpFb').className = 'fb good';
+        setTimeout(() => { hpi++; renderHelp(); }, 1900);
+      } else {
+        hpFirst = false; flash(b, 'bad'); buzz();
+        $('hpFb').textContent = '❌ Hmm, is that helping? Try again!'; $('hpFb').className = 'fb bad';
+      }
     };
-    c.appendChild(b);
+    row.appendChild(b);
   });
+}
+const ACTS = [
+  { e:'🏺💧', t:'Fetch water from the well! Carry the jar on your head.' },
+  { e:'🧹', t:'Sweep the house! Swish, swish!' },
+  { e:'🌾🪨', t:'Grind the grain! Round and round.' },
+  { e:'🍽️', t:'Set the table for dinner!' },
+  { e:'👶', t:'Rock the baby to sleep. Shhh!' },
+  { e:'🧺', t:'Shake out the blankets!' },
+  { e:'🪵', t:'Carry the wood for Joseph!' },
+  { e:'🐑', t:'Lead the sheep home! Baa!' }
+];
+let actTimer = null, actLast = -1;
+function actOut(){
+  if (actTimer) return;
+  let k; do { k = Math.floor(Math.random() * ACTS.length); } while (k === actLast);
+  actLast = k;
+  $('actE').textContent = ACTS[k].e; $('actT').textContent = ACTS[k].t;
+  let left = 10;
+  $('actBtn').disabled = true; $('actTimer').textContent = left; pop();
+  actTimer = setInterval(() => {
+    left--;
+    $('actTimer').textContent = left > 0 ? left : '⭐ Great helping!';
+    if (left > 0 && left % 2 === 0) pop();
+    if (left <= 0) { clearInterval(actTimer); actTimer = null; $('actBtn').disabled = false; ding(); }
+  }, 1000);
 }
 
 /* ===================== 10 · QUESTIONS + SONG ===================== */
 const QS = [
   { q:'How did Jesus help His father?', a:'In the carpenter shop: measuring, sanding and building! 🔨🪵' },
-  { q:'How did Jesus help His mother?', a:'Fetching water, grinding grain, baking bread! 🏺🍞' },
+  { q:'How did Jesus help His mother?', a:'Fetching water, grinding grain, sweeping the house! 🏺🧹' },
   { q:'How can YOU help your family this week?', a:'Everybody gets a turn to answer! 🧹🧺🍽️' }
 ];
 function buildQs(){
@@ -1045,7 +1059,7 @@ function songReset(){ document.querySelectorAll('.lyr').forEach(v => v.classList
 /* ===================== CONFETTI ===================== */
 function party(){
   const box = $('confetti');
-  const bits = ['💛','⭐','🎉','✨','🐑','🔨','🍞','🪵'];
+  const bits = ['💛','⭐','🎉','✨','🐑','🔨','🏠','🪵'];
   for (let i = 0; i < 32; i++) {
     const s = document.createElement('span');
     s.className = 'conf';
@@ -1063,6 +1077,6 @@ function party(){
 try { const m = localStorage.getItem('ll-mascot'); if (m) { $('mascotIn').value = m; } } catch(e) {}
 setMascot($('mascotIn').value);
 buildQuiz(); renderStory(); buildTools(); buildStool(); buildNails(); buildDesigns();
-buildTN(); buildDress(); buildBread(); buildCoats(); buildQs(); buildSong(); go(0);
+buildTN(); buildDress(); buildHelp(); buildQs(); buildSong(); go(0);
 </script>
 </body></html>
